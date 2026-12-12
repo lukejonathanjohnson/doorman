@@ -16,6 +16,13 @@ node src/cli.ts fetch     # gather listings into data/latest.json
 node src/cli.ts brief     # see what was found
 ```
 
+To get a `doorman` command that works from any directory, alias the launcher in
+your shell profile. The examples below assume you have:
+
+```bash
+alias doorman="/path/to/doorman/bin/doorman"
+```
+
 Then, in Claude Code from this directory, run `/weekly-digest`. The digest is
 printed in the terminal and saved to `digests/<year>-W<week>.md`.
 
@@ -29,14 +36,14 @@ first run creates the config from `doorman.config.example.json`.
 `doorman.config.json`:
 
 ```bash
-node src/cli.ts venues add "moth club" "the lexington"
+doorman add "moth club" "the lexington"
 ```
 
 If a name is ambiguous it lists the candidates instead. To look one up without
-adding it, use `venues find`, then add an entry by hand:
+adding it, use `venues find`, then add an entry by hand if you like:
 
 ```bash
-node src/cli.ts venues find moth club
+doorman venues find moth club
 ```
 
 ```json
@@ -55,8 +62,8 @@ flagged wherever they play.
    Premium). Set the redirect URI to `http://127.0.0.1:8974/callback`.
 2. Put the app's client ID in `spotify.clientId` in `doorman.config.json`, or
    export `SPOTIFY_CLIENT_ID`. There is no client secret.
-3. `node src/cli.ts spotify login`, open the URL it prints, approve.
-4. `node src/cli.ts spotify sync`. Rerun whenever you like.
+3. `doorman spotify login`, open the URL it prints, approve.
+4. `doorman spotify sync`. Rerun whenever you like.
 
 ## Sources
 

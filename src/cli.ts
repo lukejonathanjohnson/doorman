@@ -8,8 +8,8 @@ const HELP = `doorman — weekly gig digest for your city
 
   doorman fetch              Fetch events from enabled sources into data/latest.json
   doorman brief              Print the latest snapshot as a compact, sectioned brief
-  doorman venues find <name> Look up a Dice venue slug to add to doorman.config.json
-  doorman venues add <name>… Resolve venue names on Dice and add them to the config
+  doorman add <name>…        Add venues of interest by name (quote names with spaces)
+  doorman venues find <name> Look up a Dice venue slug without adding it
   doorman spotify login      Connect Spotify (one-off, opens a browser URL)
   doorman spotify sync       Refresh data/taste.json from top and followed artists
 
@@ -63,7 +63,9 @@ function brief(s: Snapshot, city: string): string {
 }
 
 async function main(): Promise<void> {
-  const [cmd, sub, ...rest] = process.argv.slice(2);
+  let [cmd, sub, ...rest] = process.argv.slice(2);
+  // `doorman add <name>…` is shorthand for `doorman venues add <name>…`.
+  if (cmd === 'add') [cmd, sub, rest] = ['venues', 'add', sub ? [sub, ...rest] : []];
   const config = loadConfig();
 
   if (cmd === 'fetch') {
@@ -94,10 +96,10 @@ async function main(): Promise<void> {
         console.log(`= ${pick.name} is already listed`);
       } else {
         config.venues.push({ name: pick.name, dice: pick.slug });
+        writeJson(p('doorman.config.json'), config);
         console.log(`+ ${pick.name} (${pick.slug})`);
       }
     }
-    writeJson(p('doorman.config.json'), config);
   } else if (cmd === 'spotify' && sub === 'login') {
     await spotify.login(config);
   } else if (cmd === 'spotify' && sub === 'sync') {

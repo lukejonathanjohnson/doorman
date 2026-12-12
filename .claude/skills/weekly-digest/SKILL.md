@@ -79,6 +79,6 @@ anywhere unless asked.
 
 ## Changing what's covered
 
-- Add venues: `node src/cli.ts venues add "<name>" "<name>"` resolves each on
+- Add venues: `node src/cli.ts add "<name>" "<name>"` resolves each on
   Dice and writes it to `doorman.config.json`. `venues find <words>` only looks up.
 - Refresh taste: `node src/cli.ts spotify sync` (after a one-off `spotify login`).
