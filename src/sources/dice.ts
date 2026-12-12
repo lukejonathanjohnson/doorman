@@ -56,9 +56,9 @@ export async function venueEvents(venue: VenueConfig): Promise<Event[]> {
   return raw.map((e) => toEvent(e, geo, venue.name));
 }
 
-/** The soonest events on a London browse page, e.g. "music/gig" or "music/gig/punk". */
-export async function browseEvents(browsePath: string): Promise<Event[]> {
-  const url = `${BASE}/browse/london/${browsePath}`;
+/** The soonest events on a city's browse page, e.g. "music/gig" or "music/gig/punk". */
+export async function browseEvents(citySlug: string, browsePath: string): Promise<Event[]> {
+  const url = `${BASE}/browse/${citySlug}/${browsePath}`;
   const pp = nextData(await get(url), url);
   return (pp.events ?? []).map((e: any) => toEvent(e, { lat: null, lng: null }, null));
 }

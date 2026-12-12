@@ -95,11 +95,11 @@ export async function run(config: Config, log: (msg: string) => void): Promise<S
       else warnings.push(`${v.name} has no Dice slug; only matched by name in other sources`);
     }
     for (const b of config.sources.dice.browse) {
-      await attempt(`dice browse ${b}`, () => dice.browseEvents(b));
+      await attempt(`dice browse ${b}`, () => dice.browseEvents(config.city.dice, b));
     }
   }
   if (config.sources.ra.enabled) {
-    await attempt('ra london', async () => {
+    await attempt(`ra ${config.city.name}`, async () => {
       const { events: found, total } = await ra.listings(
         config.sources.ra.areaId,
         today,

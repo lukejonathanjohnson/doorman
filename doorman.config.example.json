@@ -1,4 +1,5 @@
 {
+  "city": { "name": "London", "dice": "london", "timezone": "Europe/London" },
   "windowDays": 7,
   "lookaheadDays": 90,
   "venues": [

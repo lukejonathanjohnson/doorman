@@ -1,6 +1,6 @@
 ---
 name: weekly-digest
-description: Fetch this week's London gig listings and write the Doorman weekly digest — venues of interest first, then taste matches and picks from the rest of London. Use when asked for the weekly digest, "what's on this week", or gig recommendations from this repo.
+description: Fetch this week's gig listings for the configured city and write the Doorman weekly digest — venues of interest first, then taste matches and picks from the rest of the city. Use when asked for the weekly digest, "what's on this week", or gig recommendations from this repo.
 ---
 
 # Weekly digest
@@ -46,7 +46,7 @@ The brief's sections map onto the digest:
 2. **Just announced** — events marked `NEW` at venues of interest beyond this
    week. These matter because small shows sell out; lead with any taste matches.
    Omit the section when there are none.
-3. **Elsewhere in London** — taste matches first, then at most five further picks
+3. **Elsewhere in the city** (use the city's name from the brief) — taste matches first, then at most five further picks
    from "everything else" that fit the reader's taste. Say why each is there.
    Leave this section out rather than pad it.
 

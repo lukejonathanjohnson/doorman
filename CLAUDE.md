@@ -1,6 +1,8 @@
 # CLAUDE.md
 
-Doorman builds a weekly digest of London gigs for one reader. Scripts fetch and
+Doorman builds a weekly digest of gigs in one city for one reader. The city is
+config (`city`, plus `sources.ra.areaId`); London is only the default, so don't
+hard-code it. Scripts fetch and
 normalise listings; the `/weekly-digest` skill (`.claude/skills/weekly-digest/`)
 has Claude choose and write. Keep that split: anything deterministic belongs in
 `src/`, anything that needs taste belongs in the skill.

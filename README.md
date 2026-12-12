@@ -1,9 +1,10 @@
 # doorman
 
-A weekly digest of London gigs worth going to. It reads the listings for the
+A weekly digest of gigs worth going to in your city. It reads the listings for the
 venues you care about, checks them against what you listen to, and has Claude
 write up the week: your venues first, then anything newly announced there, then
-picks from the rest of London.
+picks from the rest of the city. It defaults to London; see [Config](#config) to
+point it somewhere else.
 
 ## Quick start
 
@@ -61,12 +62,12 @@ flagged wherever they play.
 
 | Source | What it gives | Status |
 |---|---|---|
-| Dice | Upcoming events at each venue of interest, plus the soonest London gigs from each `browse` path | On |
-| Resident Advisor | All London listings for the week, with lineups and genres | Off by default |
+| Dice | Upcoming events at each venue of interest, plus the soonest gigs in your city from each `browse` path | On |
+| Resident Advisor | All of the city's listings for the week, with lineups and genres | Off by default |
 | Spotify | Artists you listen to and follow | Needs setup above |
 
 Dice has no public listings API, so Doorman reads the data its public pages
-serve, slowly and about once a week. Only the first page of Dice's London-wide
+serve, slowly and about once a week. Only the first page of Dice's city-wide
 browse is available that way, so Dice coverage is really per-venue: the more
 venues you list, the better the digest.
 
@@ -79,12 +80,15 @@ it on. Do not share or publish anything built from it.
 
 | Key | Meaning |
 |---|---|
+| `city.name` | City name as Dice shows it on venue pages; used to pick the right venue when names clash |
+| `city.dice` | City slug in Dice browse URLs (`dice.fm/browse/<slug>/…`) |
+| `city.timezone` | IANA timezone, e.g. `Europe/London` |
 | `windowDays` | The digest covers today plus this many days |
 | `lookaheadDays` | How far ahead to watch venues of interest for new announcements |
 | `venues` | Venues whose listings lead the digest |
 | `sources.dice.browse` | Dice browse paths to sample, e.g. `music/gig`, `music/gig/punk` |
 | `sources.dice.maxEnrich` | Cap on per-event detail requests per run |
-| `sources.ra.areaId` | RA area (13 is London) |
+| `sources.ra.areaId` | Resident Advisor's numeric id for the city (13 is London) |
 
 ## Roadmap
 

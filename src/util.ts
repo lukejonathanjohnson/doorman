@@ -13,7 +13,10 @@ export function loadConfig(): Config {
     fs.copyFileSync(p('doorman.config.example.json'), p('doorman.config.json'));
     console.error('Created doorman.config.json from the example. Edit it to add your venues.');
   }
-  return JSON.parse(fs.readFileSync(p('doorman.config.json'), 'utf8')) as Config;
+  const config = JSON.parse(fs.readFileSync(p('doorman.config.json'), 'utf8')) as Config;
+  config.city ??= { name: 'London', dice: 'london', timezone: 'Europe/London' };
+  dateFormat = makeDateFormat(config.city.timezone);
+  return config;
 }
 
 export function readJson<T>(file: string): T | null {
@@ -29,16 +32,14 @@ export function writeJson(file: string, value: unknown): void {
   fs.writeFileSync(file, JSON.stringify(value, null, 2) + '\n');
 }
 
-const londonDate = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Europe/London',
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-});
+const makeDateFormat = (timeZone: string) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+// Replaced by loadConfig() with the configured city's timezone.
+let dateFormat = makeDateFormat('Europe/London');
 
-/** YYYY-MM-DD in London for an instant. */
+/** YYYY-MM-DD in the configured city for an instant. */
 export function localDate(d: Date | string): string {
-  return londonDate.format(typeof d === 'string' ? new Date(d) : d);
+  return dateFormat.format(typeof d === 'string' ? new Date(d) : d);
 }
 
 export function addDays(date: string, days: number): string {

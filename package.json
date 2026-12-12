@@ -2,7 +2,7 @@
   "name": "doorman",
   "version": "0.1.0",
   "private": true,
-  "description": "Weekly digest of London gigs worth going to, built from Dice, Resident Advisor and Spotify listening data.",
+  "description": "Weekly digest of gigs worth going to in your city, built from Dice, Resident Advisor and Spotify listening data.",
   "type": "module",
   "engines": { "node": ">=23.6" },
   "bin": { "doorman": "bin/doorman" },

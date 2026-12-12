@@ -12,10 +12,10 @@ export interface Event {
   id: string;
   sources: SourceRef[];
   title: string;
-  /** Start time as the source gave it (Dice carries an offset; RA is London local time). */
+  /** Start time as the source gave it (Dice carries an offset; RA is local time in the city). */
   start: string;
   end: string | null;
-  /** Local London calendar date, YYYY-MM-DD. All window filtering uses this. */
+  /** Local calendar date in the configured city, YYYY-MM-DD. All window filtering uses this. */
   date: string;
   venue: {
     name: string;
@@ -52,6 +52,14 @@ export interface VenueConfig {
 }
 
 export interface Config {
+  city: {
+    /** Display name, as Dice spells it on venue pages: "London", "Manchester"… */
+    name: string;
+    /** City slug in Dice browse URLs: dice.fm/browse/<slug>/music/gig */
+    dice: string;
+    /** IANA timezone used to decide which calendar day an event falls on. */
+    timezone: string;
+  };
   /** The digest covers today plus this many days. */
   windowDays: number;
   /** How far ahead to keep events at venues of interest (for "just announced"). */
@@ -59,6 +67,7 @@ export interface Config {
   venues: VenueConfig[];
   sources: {
     dice: { enabled: boolean; browse: string[]; enrich: boolean; maxEnrich: number };
+    /** areaId is RA's id for the city (13 is London); it's in the URL RA's site requests. */
     ra: { enabled: boolean; areaId: number; maxPages: number };
   };
   spotify: { clientId: string; redirectPort: number };

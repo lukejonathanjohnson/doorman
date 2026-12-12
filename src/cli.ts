@@ -4,7 +4,7 @@ import * as spotify from './spotify.ts';
 import { isoWeek, loadConfig, p, readJson, writeJson } from './util.ts';
 import type { Event, Snapshot } from './types.ts';
 
-const HELP = `doorman — weekly London gig digest
+const HELP = `doorman — weekly gig digest for your city
 
   doorman fetch              Fetch events from enabled sources into data/latest.json
   doorman brief              Print the latest snapshot as a compact, sectioned brief
@@ -35,7 +35,7 @@ function line(e: Event): string {
   return '- ' + parts.join(' | ');
 }
 
-function brief(s: Snapshot): string {
+function brief(s: Snapshot, city: string): string {
   const inWindow = (e: Event) => e.date <= s.window.to;
   const out: string[] = [
     `# Doorman brief ${isoWeek(s.window.from)}`,
@@ -55,9 +55,9 @@ function brief(s: Snapshot): string {
     s.events.filter((e) => e.venueOfInterest && e.isNew && !inWindow(e)));
   section('Later at your venues (already seen)',
     s.events.filter((e) => e.venueOfInterest && !e.isNew && !inWindow(e)));
-  section('Taste matches elsewhere in London',
+  section(`Taste matches elsewhere in ${city}`,
     s.events.filter((e) => !e.venueOfInterest && e.tasteMatches.length));
-  section('Everything else in London this week',
+  section(`Everything else in ${city} this week`,
     s.events.filter((e) => !e.venueOfInterest && !e.tasteMatches.length));
   return out.join('\n');
 }
@@ -74,7 +74,7 @@ async function main(): Promise<void> {
   } else if (cmd === 'brief') {
     const s = readJson<Snapshot>(LATEST_FILE);
     if (!s) throw new Error('No data/latest.json yet. Run `doorman fetch` first.');
-    console.log(brief(s));
+    console.log(brief(s, config.city.name));
   } else if (cmd === 'venues' && sub === 'find' && rest.length) {
     const hits = await findVenues(rest.join(' '));
     if (!hits.length) console.log('No Dice venues match. Try fewer or different words.');
@@ -85,8 +85,8 @@ async function main(): Promise<void> {
       const slugs = await findVenues(query);
       const profiles = [];
       for (const slug of slugs.slice(0, 8)) profiles.push({ slug, ...(await venueProfile(slug)) });
-      const london = profiles.filter((v) => v.city === 'London');
-      const pick = london.length === 1 ? london[0] : profiles.length === 1 ? profiles[0] : null;
+      const local = profiles.filter((v) => v.city === config.city.name);
+      const pick = local.length === 1 ? local[0] : profiles.length === 1 ? profiles[0] : null;
       if (!pick) {
         console.log(`? "${query}": ${slugs.length ? 'more than one match, add the right slug by hand:' : 'no match'}`);
         for (const v of profiles) console.log(`    ${v.slug}   ${v.name} (${v.city ?? 'unknown city'})`);

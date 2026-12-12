@@ -41,7 +41,7 @@ export async function listings(
     });
     const text = await get('https://ra.co/graphql', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Referer: 'https://ra.co/events/uk/london' },
+      headers: { 'Content-Type': 'application/json', Referer: 'https://ra.co/events' },
       body,
     });
     const res = JSON.parse(text);
