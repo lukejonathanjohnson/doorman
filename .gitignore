@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+
+# Yours, not the project's: copy the .example files and edit
+doorman.config.json
+taste.md
+
+# Generated: snapshots, HTTP cache, Spotify token and artists
+data/
+
+# Written digests (personal picks, and listings that shouldn't be republished)
+digests/
+
+# Per-machine Claude Code state
+.claude/settings.local.json
+.claude/worktrees/

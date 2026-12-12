@@ -1,0 +1,24 @@
+{
+  "windowDays": 7,
+  "lookaheadDays": 90,
+  "venues": [
+    { "name": "The Shacklewell Arms", "dice": "the-shacklewell-arms-z82z", "aliases": ["Shacklewell Arms"] }
+  ],
+  "sources": {
+    "dice": {
+      "enabled": true,
+      "browse": ["music/gig"],
+      "enrich": true,
+      "maxEnrich": 60
+    },
+    "ra": {
+      "enabled": false,
+      "areaId": 13,
+      "maxPages": 12
+    }
+  },
+  "spotify": {
+    "clientId": "",
+    "redirectPort": 8974
+  }
+}

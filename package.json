@@ -1,0 +1,18 @@
+{
+  "name": "doorman",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Weekly digest of London gigs worth going to, built from Dice, Resident Advisor and Spotify listening data.",
+  "type": "module",
+  "engines": { "node": ">=23.6" },
+  "bin": { "doorman": "bin/doorman" },
+  "scripts": {
+    "fetch": "node src/cli.ts fetch",
+    "brief": "node src/cli.ts brief",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0"
+  }
+}

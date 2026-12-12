@@ -1,0 +1,4 @@
+#!/bin/sh
+# Launcher: resolves the repo root so `doorman` works from any directory.
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root" && exec node src/cli.ts "$@"
