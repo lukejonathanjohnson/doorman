@@ -10,6 +10,8 @@ const HELP = `doorman — weekly gig digest for your city
   doorman brief              Print the latest snapshot as a compact, sectioned brief
   doorman add <name>…        Add venues of interest by name (quote names with spaces)
   doorman venues find <name> Look up a Dice venue slug without adding it
+  doorman spotify set-client-id <id>
+                             Save your Spotify app's client ID to the config
   doorman spotify login      Connect Spotify (one-off, opens a browser URL)
   doorman spotify sync       Refresh data/taste.json from top and followed artists
 
@@ -99,6 +101,18 @@ async function main(): Promise<void> {
         writeJson(p('doorman.config.json'), config);
         console.log(`+ ${pick.name} (${pick.slug})`);
       }
+    }
+  } else if (cmd === 'spotify' && sub === 'set-client-id') {
+    const id = (rest[0] ?? '').trim();
+    // Spotify client IDs are 32 hex characters; catch a pasted secret or a typo early.
+    if (rest.length !== 1 || !/^[0-9a-f]{32}$/i.test(id)) {
+      throw new Error('Usage: doorman spotify set-client-id <id> (32 hex characters, from the app\'s dashboard page)');
+    }
+    config.spotify.clientId = id;
+    writeJson(p('doorman.config.json'), config);
+    console.log('Saved spotify.clientId to doorman.config.json. Next: doorman spotify login');
+    if (process.env.SPOTIFY_CLIENT_ID && process.env.SPOTIFY_CLIENT_ID !== id) {
+      console.log('note: SPOTIFY_CLIENT_ID is set to a different value in this shell and takes precedence.');
     }
   } else if (cmd === 'spotify' && sub === 'login') {
     await spotify.login(config);

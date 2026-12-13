@@ -25,7 +25,7 @@ function clientId(config: Config): string {
   if (!id) {
     throw new Error(
       'No Spotify client ID. Create an app at https://developer.spotify.com/dashboard, ' +
-        'then set spotify.clientId in doorman.config.json (see README).',
+        'then run `doorman spotify set-client-id <id>` (see README).',
     );
   }
   return id;

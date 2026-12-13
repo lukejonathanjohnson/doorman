@@ -17,6 +17,7 @@ node src/cli.ts fetch               # sources -> data/latest.json (+ dated copy 
 node src/cli.ts brief               # compact sectioned view of the latest snapshot
 node src/cli.ts add <name>…         # add venues of interest by name (same as `venues add`)
 node src/cli.ts venues find <name>  # look up a Dice venue slug without adding it
+node src/cli.ts spotify set-client-id <id>  # save the Spotify app's client ID to the config
 node src/cli.ts spotify login|sync  # taste signal -> data/taste.json
 npm run typecheck                   # tsc --noEmit; the only check there is
 ```

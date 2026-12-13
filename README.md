@@ -60,8 +60,9 @@ flagged wherever they play.
 
 1. Create an app at <https://developer.spotify.com/dashboard> (your account needs
    Premium). Set the redirect URI to `http://127.0.0.1:8974/callback`.
-2. Put the app's client ID in `spotify.clientId` in `doorman.config.json`, or
-   export `SPOTIFY_CLIENT_ID`. There is no client secret.
+2. `doorman spotify set-client-id <id>` with the app's client ID. This saves it as
+   `spotify.clientId` in `doorman.config.json`; exporting `SPOTIFY_CLIENT_ID`
+   works too. There is no client secret.
 3. `doorman spotify login`, open the URL it prints, approve.
 4. `doorman spotify sync`. Rerun whenever you like.
 
